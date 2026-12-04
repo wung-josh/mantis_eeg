@@ -5,3 +5,7 @@ data/
 notebooks_past/
 results/
 job.sh
+*.out
+*.sh
+notebooks/*_out*.ipynb
+logs/
