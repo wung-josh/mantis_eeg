@@ -9,3 +9,4 @@ job.sh
 *.sh
 notebooks/*_out*.ipynb
 logs/
+runs/
