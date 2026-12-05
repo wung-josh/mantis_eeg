@@ -89,8 +89,8 @@ parser = argparse.ArgumentParser(
                     epilog='CONFIG (type it literally as config) is the specific setting, detailed in the code_intro.md.')
 
 
-parser.add_argument('-c', '--config')
-parser.add_argument('-c', '--num_cores')
+parser.add_argument('-c', '--config', type=int)
+parser.add_argument('-nc', '--num_cores', type=int)
 # parser.add_argument('-p', '--path', type=Path, help="Path to the target file or directory")
 args = parser.parse_args()
 
@@ -989,7 +989,7 @@ if RUN_TEST is not True:
 
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f") # only if starting a completely new, full sweep
     folder = results_path / f'{timestamp}'
-    os.makedirs(folder_path, exist_ok=True)
+    os.makedirs(folder, exist_ok=True)
 
     # for name_of_model in ENCODERS:
     #     for mantis_layer in LAYERS: # 0 1 2 3 4 5
