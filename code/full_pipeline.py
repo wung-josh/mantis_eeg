@@ -50,6 +50,7 @@ from sklearn.decomposition import PCA, FastICA
 from sklearn.feature_selection import RFECV, RFE
 
 import scipy
+import argparse
 
 # from src.dynamix.model.forecaster import DynaMixForecaster #DYNAMIX FORECASTER
 # from src.dynamix.utilities.utilities import load_hf_model
@@ -89,6 +90,8 @@ parser = argparse.ArgumentParser(
 
 
 parser.add_argument('-c', '--config')
+parser.add_argument('-c', '--num_cores')
+# parser.add_argument('-p', '--path', type=Path, help="Path to the target file or directory")
 args = parser.parse_args()
 
 ALL_CHANNELS_26 = [
@@ -117,7 +120,7 @@ FORECAST_HORIZON = 1000
 N_RANDOM_STATES = 100
 RNG_SEED = 29
 
-NUM_CORES = 2 # or -1 meaning all cores available for the machine
+NUM_CORES = args.num_cores # or -1 meaning all cores available for the machine
 
 
 RUN_TEST = False
@@ -130,8 +133,8 @@ EVAL_METRIC = 'nppv'
 N_EVAL_RANDOM_STATES = N_RANDOM_STATES # 100, from the variables cell
 EMBEDDING_KWARGS = {} # passed to mantis_add_embeddings / dynamix_add_embeddings, e.g. {'corr_threshold': 0.5, 'include_ffi': True, 'metadata_cols': ('age', 'gender', 'BDI_pre', 'drugs')}
 
-CONFIG = 8 # which config (e.g. mantisv1 layer 0 cls token only is ONE config setting out of numerous)
-PATH_RESULT = "/users/jwung/jones_lab/mantis_eeg/results/2026-11-29_19-44-41-360151"
+CONFIG = args.config # which config (e.g. mantisv1 layer 0 cls token only is ONE config setting out of numerous)
+# PATH_RESULT = "/users/jwung/jones_lab/mantis_eeg/results/2026-11-29_19-44-41-360151"
 
 
 # In[3]:
@@ -986,7 +989,7 @@ if RUN_TEST is not True:
 
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f") # only if starting a completely new, full sweep
     folder = results_path / f'{timestamp}'
-    # os.makedirs(folder_path, exist_ok=True)
+    os.makedirs(folder_path, exist_ok=True)
 
     # for name_of_model in ENCODERS:
     #     for mantis_layer in LAYERS: # 0 1 2 3 4 5
