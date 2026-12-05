@@ -1,6 +1,8 @@
 ## Update project
 
-update with code folder with python scripts, now that code has evolved
+update with code folder with python scripts, now that code has evolved.
+
+Always go into notebooks folder FIRST, then submit sbatch jobs/job_test.sh, do not go into any other folder.
 
 Order of CONFIG ids:
 #	Encoder	Layer	Token
