@@ -105,7 +105,7 @@ FORECAST_HORIZON = 1000
 N_RANDOM_STATES = 100
 RNG_SEED = 29
 
-NUM_CORES = args.num_cores # or -1 meaning all cores available for the machine
+NUM_CORES = 1 # or -1 meaning all cores available for the machine
 
 
 RUN_TEST = False
@@ -170,6 +170,7 @@ def load_metadata():
     df = df[df['has_ses1']].reset_index(drop=True)
     return df
 
+metadata_df = load_metadata()
 
 ## 2. DATASET CLASS
 
@@ -651,7 +652,7 @@ models = {
     # ),
 }
 
-def evaluate(eval_metric, n_random_states):
+def evaluate(eval_metric, n_random_states, embedding_kwargs=None):
     embedding_kwargs = embedding_kwargs or {}
     bundle = metadata(**embedding_kwargs)
     X, y, preprocessor, groups = bundle['X'], bundle['y'], bundle['preprocessor'], bundle['groups']
@@ -682,8 +683,8 @@ def evaluate(eval_metric, n_random_states):
         # cv_scores_clean = [round(float(s), 4) for s in cv_scores]
         # perm_pvalues_clean = [round(float(p), 4) for p in perm_pvalues]
 
-        print(f"[{config_label} | {"Metadata"}] Train Score: {np.mean(train_scores_clean):.2f} ± {np.std(train_scores_clean):.3f}")
-        print(f"[{config_label} | {"Metadata"}] Test Score: {np.mean(test_scores_clean):.2f} ± {np.std(test_scores_clean):.3f}")
+        print(f"[{config_label} | {model_name}] Train Score: {np.mean(train_scores_clean):.2f} ± {np.std(train_scores_clean):.3f}")
+        print(f"[{config_label} | {model_name}] Test Score: {np.mean(test_scores_clean):.2f} ± {np.std(test_scores_clean):.3f}")
 
         summary_acc[model_name] = (
             np.mean(train_scores),
@@ -717,7 +718,7 @@ timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f") # only if starting a
 folder = results_path / f'{timestamp}'
 os.makedirs(folder, exist_ok=True)
 
-file_path = os.path.join(folder, f'{baseline}')
+file_path = os.path.join(folder, f'{"baseline"}')
 if not Path(f'{file_path}.pkl').exists():
 
     result = evaluate(
